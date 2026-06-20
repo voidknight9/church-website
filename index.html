@@ -1,0 +1,536 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Covenants of Christ Assembly | Walking in His Promises</title>
+    <meta name="description" content="Raising an end-time army for Christ who do exploits by preaching the liberating word of faith and exercising the dominion of Christ in every facets of life.">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Playfair Display (Serif) & Inter (Sans-serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            DEFAULT: '#1e3a8a',
+                            dark: '#172554',
+                            light: '#1e40af'
+                        },
+                        gold: {
+                            DEFAULT: '#d4af37',
+                            dark: '#b8860b',
+                            light: '#f1c40f'
+                        },
+                        offwhite: '#fdfdfd',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style type="text/css">
+        .glass-nav {
+            background: rgba(30, 58, 138, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        
+        .hero-overlay {
+            background: linear-gradient(to bottom, rgba(30, 58, 138, 0.7), rgba(30, 58, 138, 0.4));
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .gold-border {
+            border-left: 4px solid #d4af37;
+        }
+
+        /* Mobile Menu Animation */
+        #mobile-menu {
+            transition: transform 0.3s ease-in-out;
+            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+        #mobile-menu.active {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+    </style>
+</head>
+<body class="bg-offwhite text-slate-900 font-sans selection:bg-gold/30">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-nav text-white transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="document.getElementById('home').scrollIntoView({behavior: 'smooth'})">
+                    <div class="w-10 h-10 bg-gold rounded-full flex items-center justify-center text-navy font-bold text-xl shadow-lg">C</div>
+                    <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight">Covenants of Christ <span class="text-gold">Assembly</span></span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="hover:text-gold transition-colors font-medium">Home</a>
+                    <a href="#vision" class="hover:text-gold transition-colors font-medium">Vision & Mission</a>
+                    <a href="#ministries" class="hover:text-gold transition-colors font-medium">Ministries</a>
+                    <a href="#services" class="hover:text-gold transition-colors font-medium">Service Times</a>
+                    <a href="#contact" class="hover:text-gold transition-colors font-medium">Contact</a>
+                    <a href="#services" class="bg-gold hover:bg-gold-dark text-navy px-6 py-2 rounded-full font-bold transition-all transform hover:scale-105 shadow-lg shadow-gold/20">Visit Us</a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="menu-btn" class="p-2 rounded-md text-white hover:text-gold focus:outline-none transition-colors">
+                        <i data-lucide="menu" class="w-8 h-8" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="fixed top-20 left-0 w-full bg-navy border-t border-gold/20 md:hidden overflow-hidden shadow-2xl">
+            <div class="px-4 pt-4 pb-10 space-y-4 text-center">
+                <a href="#home" class="block py-4 text-xl hover:text-gold border-b border-white/10 transition-colors">Home</a>
+                <a href="#vision" class="block py-4 text-xl hover:text-gold border-b border-white/10 transition-colors">Vision & Mission</a>
+                <a href="#ministries" class="block py-4 text-xl hover:text-gold border-b border-white/10 transition-colors">Ministries</a>
+                <a href="#services" class="block py-4 text-xl hover:text-gold border-b border-white/10 transition-colors">Service Times</a>
+                <a href="#contact" class="block py-4 text-xl hover:text-gold border-b border-white/10 transition-colors">Contact</a>
+                <div class="pt-6">
+                    <a href="#services" class="inline-block bg-gold text-navy px-12 py-4 rounded-full font-bold text-lg shadow-lg">Visit Us</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background Image -->
+        <div class="absolute inset-0">
+            <img src="https://storage.googleapis.com/dala-prod-public-storage/generated-images/7e895fdb-5c9d-45a7-91a8-9581189b21f9/church-interior-81a127fe-1781941709647.webp" alt="Church Interior" class="w-full h-full object-cover">
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+        
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto">
+            <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl text-white font-bold mb-8 leading-tight drop-shadow-2xl opacity-0 animate-[fade-in-up_1s_ease-out_forwards]">
+                Welcome to Covenants of Christ Assembly
+            </h1>
+            <p class="text-2xl md:text-3xl text-offwhite mb-12 italic font-light tracking-wide opacity-0 animate-[fade-in-up_1s_ease-out_0.3s_forwards]">
+                “Walking in His Promises, Living in His Grace.”
+            </p>
+            <div class="flex flex-col sm:flex-row gap-6 justify-center items-center opacity-0 animate-[fade-in-up_1s_ease-out_0.6s_forwards]">
+                <a href="#" class="w-full sm:w-auto flex items-center justify-center gap-3 bg-white text-navy px-10 py-5 rounded-full font-bold hover:bg-gold hover:text-white transition-all duration-300 shadow-2xl transform hover:-translate-y-1">
+                    <i data-lucide="play-circle" class="w-6 h-6"></i>
+                    Watch Live
+                </a>
+                <a href="#services" class="w-full sm:w-auto bg-transparent border-2 border-white text-white px-10 py-5 rounded-full font-bold hover:bg-white hover:text-navy transition-all duration-300 backdrop-blur-sm">
+                    New Here?
+                </a>
+            </div>
+        </div>
+        
+        <!-- Scroll Down Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#vision" class="text-white opacity-80 hover:opacity-100 transition-opacity">
+                <i data-lucide="chevron-down" class="w-12 h-12"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Vision & Mission Section -->
+    <section id="vision" class="py-32 bg-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-20">
+                <span class="text-gold font-bold tracking-[0.2em] uppercase text-sm block mb-4">Our Foundation</span>
+                <h2 class="font-serif text-5xl md:text-6xl text-navy font-bold">Vision & Mission</h2>
+                <div class="w-24 h-1.5 bg-gold mx-auto mt-6 rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-stretch">
+                <!-- Vision Card -->
+                <div class="group bg-offwhite p-12 rounded-[2.5rem] border border-slate-100 shadow-xl relative overflow-hidden transition-all duration-500 hover:shadow-2xl hover:border-gold/30">
+                    <div class="absolute top-0 right-0 p-6 opacity-[0.03] group-hover:opacity-[0.08] transition-opacity">
+                        <i data-lucide="eye" class="w-48 h-48 text-navy"></i>
+                    </div>
+                    <div class="relative z-10">
+                        <div class="w-20 h-20 bg-navy text-gold rounded-3xl flex items-center justify-center mb-10 transform group-hover:rotate-6 transition-transform shadow-lg shadow-navy/20">
+                            <i data-lucide="eye" class="w-10 h-10"></i>
+                        </div>
+                        <h3 class="font-serif text-4xl text-navy font-bold mb-8">Our Vision</h3>
+                        <p class="text-xl text-slate-600 leading-relaxed border-l-[6px] border-gold pl-8 py-2">
+                            “Raising an end-time army for Christ who do exploits by preaching the liberating word of faith and exercising the dominion of Christ in every facets of life.”
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Mission Card -->
+                <div class="group bg-navy p-12 rounded-[2.5rem] shadow-2xl relative overflow-hidden transition-all duration-500 hover:shadow-navy/40">
+                    <div class="absolute top-0 right-0 p-6 opacity-[0.05] group-hover:opacity-[0.1] transition-opacity">
+                        <i data-lucide="send" class="w-48 h-48 text-white"></i>
+                    </div>
+                    <div class="relative z-10">
+                        <div class="w-20 h-20 bg-gold text-navy rounded-3xl flex items-center justify-center mb-10 transform group-hover:-rotate-6 transition-transform shadow-lg shadow-gold/20">
+                            <i data-lucide="send" class="w-10 h-10"></i>
+                        </div>
+                        <h3 class="font-serif text-4xl text-gold font-bold mb-8">Our Mission</h3>
+                        <p class="text-xl text-white leading-relaxed border-l-[6px] border-white/30 pl-8 py-2">
+                            “Going to the ends of the earth with the words of dominion and with the understanding that we are more than conquerors through Christ Jesus.”
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Times & Location -->
+    <section id="services" class="py-32 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-5 gap-16">
+                <!-- Service Times -->
+                <div class="lg:col-span-2">
+                    <span class="text-gold font-bold tracking-[0.2em] uppercase text-sm block mb-4">Join Us</span>
+                    <h2 class="font-serif text-5xl text-navy font-bold mb-12">Service Times</h2>
+                    
+                    <div class="space-y-8">
+                        <div class="flex items-start gap-6 p-8 bg-white rounded-3xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+                            <div class="text-navy p-4 bg-slate-50 rounded-2xl">
+                                <i data-lucide="calendar" class="w-7 h-7"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-navy text-xl mb-2">Sunday Worship</h4>
+                                <p class="text-slate-600 text-lg">Supersonic Service: 8:00 - 10:30 AM</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-6 p-8 bg-white rounded-3xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+                            <div class="text-navy p-4 bg-slate-50 rounded-2xl">
+                                <i data-lucide="book-open" class="w-7 h-7"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-navy text-xl mb-2">Mid-Week Study</h4>
+                                <p class="text-slate-600 text-lg">Wednesdays: 6:30 PM</p>
+                                <p class="text-gold text-sm mt-2 italic font-medium">Word Encounter & Prayer</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-6 p-8 bg-white rounded-3xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+                            <div class="text-navy p-4 bg-slate-50 rounded-2xl">
+                                <i data-lucide="users" class="w-7 h-7"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-navy text-xl mb-2">Vigil of Power</h4>
+                                <p class="text-slate-600 text-lg">Last Friday: 10:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Location Map Placeholder -->
+                <div class="lg:col-span-3">
+                    <div class="h-full min-h-[500px] bg-white rounded-[3rem] shadow-2xl overflow-hidden relative group border-8 border-white">
+                        <img src="https://storage.googleapis.com/dala-prod-public-storage/generated-images/7e895fdb-5c9d-45a7-91a8-9581189b21f9/church-exterior-647028c1-1781941709845.webp" alt="Church Location" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-navy/40 group-hover:bg-navy/30 transition-colors flex flex-col items-center justify-center p-8 text-center">
+                            <div class="bg-white p-10 rounded-[2.5rem] shadow-2xl max-w-md transform transition-transform group-hover:-translate-y-2">
+                                <div class="bg-gold w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg shadow-gold/30">
+                                    <i data-lucide="map-pin" class="w-8 h-8 text-navy"></i>
+                                </div>
+                                <h4 class="text-navy font-bold text-2xl mb-4">Our Location</h4>
+                                <p class="text-slate-600 text-lg mb-8 leading-relaxed">123 Kingdom Avenue, Grace Estate,<br>Lagos, Nigeria</p>
+                                <a href="https://maps.google.com" target="_blank" class="inline-block bg-navy text-white px-10 py-4 rounded-full font-bold hover:bg-navy-light transition-all shadow-lg active:scale-95">
+                                    Get Directions
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ministries Section -->
+    <section id="ministries" class="py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-20">
+                <span class="text-gold font-bold tracking-[0.2em] uppercase text-sm block mb-4">Grow With Us</span>
+                <h2 class="font-serif text-5xl md:text-6xl text-navy font-bold">Our Ministries</h2>
+                <div class="w-24 h-1.5 bg-gold mx-auto mt-6 rounded-full"></div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+                <!-- Youth Ministry -->
+                <div class="card-hover bg-offwhite rounded-[2rem] overflow-hidden border border-slate-100 shadow-xl group hover:border-gold/20 transition-all">
+                    <div class="h-60 overflow-hidden relative">
+                        <img src="https://storage.googleapis.com/dala-prod-public-storage/generated-images/7e895fdb-5c9d-45a7-91a8-9581189b21f9/youth-ministry-f12cd990-1781941709870.webp" alt="Youth Ministry" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    </div>
+                    <div class="p-8 text-center">
+                        <h4 class="font-serif text-2xl font-bold text-navy mb-4">Youth Ministry</h4>
+                        <p class="text-slate-600 text-base mb-6 leading-relaxed">Empowering the next generation to live with purpose and passion for Christ.</p>
+                        <button class="text-gold font-bold text-sm tracking-widest uppercase hover:text-gold-dark flex items-center justify-center gap-2 mx-auto group">
+                            Learn More <span class="group-hover:translate-x-1 transition-transform">→</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Children's Church -->
+                <div class="card-hover bg-offwhite rounded-[2rem] overflow-hidden border border-slate-100 shadow-xl group hover:border-gold/20 transition-all">
+                    <div class="h-60 overflow-hidden relative">
+                        <img src="https://storage.googleapis.com/dala-prod-public-storage/generated-images/7e895fdb-5c9d-45a7-91a8-9581189b21f9/children--s-church-e2bacd03-1781941710187.webp" alt="Children's Church" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    </div>
+                    <div class="p-8 text-center">
+                        <h4 class="font-serif text-2xl font-bold text-navy mb-4">Children's Church</h4>
+                        <p class="text-slate-600 text-base mb-6 leading-relaxed">Nurturing young hearts in a fun, safe, and Christ-centered environment.</p>
+                        <button class="text-gold font-bold text-sm tracking-widest uppercase hover:text-gold-dark flex items-center justify-center gap-2 mx-auto group">
+                            Learn More <span class="group-hover:translate-x-1 transition-transform">→</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Women of Covenant -->
+                <div class="card-hover bg-offwhite rounded-[2rem] overflow-hidden border border-slate-100 shadow-xl group hover:border-gold/20 transition-all">
+                    <div class="h-60 overflow-hidden relative">
+                        <img src="https://storage.googleapis.com/dala-prod-public-storage/generated-images/7e895fdb-5c9d-45a7-91a8-9581189b21f9/church-community-eedce4d0-1781941709565.webp" alt="Women of Covenant" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    </div>
+                    <div class="p-8 text-center">
+                        <h4 class="font-serif text-2xl font-bold text-navy mb-4">Women of Covenant</h4>
+                        <p class="text-slate-600 text-base mb-6 leading-relaxed">A sisterhood dedicated to spiritual growth, support, and community impact.</p>
+                        <button class="text-gold font-bold text-sm tracking-widest uppercase hover:text-gold-dark flex items-center justify-center gap-2 mx-auto group">
+                            Learn More <span class="group-hover:translate-x-1 transition-transform">→</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Men of Purpose -->
+                <div class="card-hover bg-offwhite rounded-[2rem] overflow-hidden border border-slate-100 shadow-xl group hover:border-gold/20 transition-all">
+                    <div class="h-60 overflow-hidden relative">
+                        <img src="https://storage.googleapis.com/dala-prod-public-storage/generated-images/7e895fdb-5c9d-45a7-91a8-9581189b21f9/bible-on-podium-010f1aac-1781941709525.webp" alt="Men of Purpose" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    </div>
+                    <div class="p-8 text-center">
+                        <h4 class="font-serif text-2xl font-bold text-navy mb-4">Men of Purpose</h4>
+                        <p class="text-slate-600 text-base mb-6 leading-relaxed">Equipping men to lead their families and communities with integrity.</p>
+                        <button class="text-gold font-bold text-sm tracking-widest uppercase hover:text-gold-dark flex items-center justify-center gap-2 mx-auto group">
+                            Learn More <span class="group-hover:translate-x-1 transition-transform">→</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Prayer Request Section -->
+    <section id="contact" class="py-32 bg-navy text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <div class="absolute top-0 left-0 w-[500px] h-[500px] bg-gold rounded-full blur-[150px] -translate-x-1/2 -translate-y-1/2"></div>
+            <div class="absolute bottom-0 right-0 w-[500px] h-[500px] bg-gold rounded-full blur-[150px] translate-x-1/2 translate-y-1/2"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-24 items-center">
+                <!-- Info Column -->
+                <div>
+                    <h2 class="font-serif text-5xl md:text-6xl font-bold mb-10 leading-tight">Get In <span class="text-gold">Touch</span></h2>
+                    <p class="text-slate-300 text-xl mb-12 leading-relaxed">
+                        Whether you have a question, need prayer, or want to join a ministry, we are here for you. Reach out and let's connect in His name.
+                    </p>
+
+                    <div class="space-y-10">
+                        <div class="flex items-center gap-8 group">
+                            <div class="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center group-hover:bg-gold group-hover:text-navy transition-all transform group-hover:rotate-6 shadow-lg">
+                                <i data-lucide="mail" class="w-8 h-8"></i>
+                            </div>
+                            <div>
+                                <h5 class="text-gold font-bold uppercase text-xs tracking-[0.2em] mb-2">Email Us</h5>
+                                <p class="text-2xl font-medium tracking-tight">hello@covenantsassembly.org</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-8 group">
+                            <div class="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center group-hover:bg-gold group-hover:text-navy transition-all transform group-hover:rotate-6 shadow-lg">
+                                <i data-lucide="phone" class="w-8 h-8"></i>
+                            </div>
+                            <div>
+                                <h5 class="text-gold font-bold uppercase text-xs tracking-[0.2em] mb-2">Call Us</h5>
+                                <p class="text-2xl font-medium tracking-tight">+234 803 601 6399</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-8 group">
+                            <div class="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center group-hover:bg-gold group-hover:text-navy transition-all transform group-hover:rotate-6 shadow-lg">
+                                <i data-lucide="share-2" class="w-8 h-8"></i>
+                            </div>
+                            <div class="flex gap-6">
+                                <a href="#" class="hover:text-gold transition-all transform hover:scale-125"><i data-lucide="facebook" class="w-8 h-8"></i></a>
+                                <a href="#" class="hover:text-gold transition-all transform hover:scale-125"><i data-lucide="instagram" class="w-8 h-8"></i></a>
+                                <a href="#" class="hover:text-gold transition-all transform hover:scale-125"><i data-lucide="twitter" class="w-8 h-8"></i></a>
+                                <a href="#" class="hover:text-gold transition-all transform hover:scale-125"><i data-lucide="youtube" class="w-8 h-8"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Column -->
+                <div class="bg-white p-10 md:p-14 rounded-[3rem] shadow-2xl text-navy">
+                    <h3 class="font-serif text-4xl font-bold mb-10 text-center">Prayer Request</h3>
+                    <form id="contact-form" class="space-y-8">
+                        <div class="grid sm:grid-cols-2 gap-8">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-[0.1em] text-slate-400 mb-3 ml-1">Full Name</label>
+                                <input type="text" required class="w-full px-6 py-4 rounded-2xl bg-slate-50 border-none focus:ring-4 focus:ring-gold/20 transition-all text-lg" placeholder="John Doe">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-[0.1em] text-slate-400 mb-3 ml-1">Email Address</label>
+                                <input type="email" required class="w-full px-6 py-4 rounded-2xl bg-slate-50 border-none focus:ring-4 focus:ring-gold/20 transition-all text-lg" placeholder="john@example.com">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-[0.1em] text-slate-400 mb-3 ml-1">Subject</label>
+                            <select class="w-full px-6 py-4 rounded-2xl bg-slate-50 border-none focus:ring-4 focus:ring-gold/20 transition-all text-lg appearance-none cursor-pointer">
+                                <option>Prayer Request</option>
+                                <option>General Inquiry</option>
+                                <option>Membership</option>
+                                <option>Testimony</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-[0.1em] text-slate-400 mb-3 ml-1">Your Message</label>
+                            <textarea rows="4" required class="w-full px-6 py-4 rounded-2xl bg-slate-50 border-none focus:ring-4 focus:ring-gold/20 transition-all text-lg resize-none" placeholder="How can we help or pray for you?"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-navy text-white py-5 rounded-[1.5rem] font-bold text-xl hover:bg-gold hover:text-navy transition-all transform active:scale-95 shadow-xl shadow-navy/20">
+                            Submit to Heaven
+                        </button>
+                    </form>
+                    <div id="form-success" class="hidden mt-10 p-10 bg-green-50 text-green-800 rounded-3xl text-center font-bold border border-green-100 animate-[fade-in_0.5s_ease-out]">
+                        <div class="w-20 h-20 bg-green-500 text-white rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+                            <i data-lucide="check" class="w-12 h-12"></i>
+                        </div>
+                        <h4 class="text-2xl mb-4">Message Received!</h4>
+                        <p class="text-green-700 font-normal">Thank you for reaching out. Our team will contact you or begin praying over your request immediately. God bless you!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-16 bg-navy-dark text-white border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-10">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 bg-gold rounded-full flex items-center justify-center text-navy font-bold text-sm">C</div>
+                    <span class="font-serif text-lg font-bold">Covenants of Christ Assembly</span>
+                </div>
+                <p class="text-slate-400 text-sm">
+                    &copy; 2025 Covenants of Christ Assembly. All Rights Reserved.
+                </p>
+                <div class="flex gap-10 text-sm font-medium">
+                    <a href="#" class="text-slate-400 hover:text-gold transition-colors">Privacy Policy</a>
+                    <a href="#" class="text-slate-400 hover:text-gold transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom Animations -->
+    <style>
+        @keyframes fade-in-up {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fade-in {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('py-2');
+                navbar.classList.add('shadow-xl');
+                navbar.style.background = 'rgba(30, 58, 138, 0.98)';
+            } else {
+                navbar.classList.remove('py-2');
+                navbar.classList.remove('shadow-xl');
+                navbar.style.background = 'rgba(30, 58, 138, 0.95)';
+            }
+        });
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        let isMenuOpen = false;
+
+        menuBtn.addEventListener('click', () => {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                mobileMenu.classList.add('active');
+                menuIcon.setAttribute('data-lucide', 'x');
+            } else {
+                mobileMenu.classList.remove('active');
+                menuIcon.setAttribute('data-lucide', 'menu');
+            }
+            lucide.createIcons();
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                isMenuOpen = false;
+                menuIcon.setAttribute('data-lucide', 'menu');
+                lucide.createIcons();
+            });
+        });
+
+        // Form Submission Simulation
+        const contactForm = document.getElementById('contact-form');
+        const formSuccess = document.getElementById('form-success');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = contactForm.querySelector('button');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = 'Sending...';
+            btn.disabled = true;
+            btn.style.opacity = '0.7';
+            
+            setTimeout(() => {
+                contactForm.classList.add('hidden');
+                formSuccess.classList.remove('hidden');
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
